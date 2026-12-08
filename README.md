@@ -1,5 +1,7 @@
 # AI Assistant Testing Demo
 
+[![Tests](https://github.com/testuhard/ai-assistant-testing-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/testuhard/ai-assistant-testing-demo/actions/workflows/tests.yml)
+
 A small public project that shows how to test AI assistant behavior at the API level. It uses **TypeScript** and **Playwright** as the test runner, with a deterministic mock assistant so everything runs without any real LLM or private data.
 
 ## What this repo demonstrates
@@ -35,12 +37,11 @@ npm test
 - `src/evals/` — Evaluation scenarios and assertion helpers (grounding, fallback, safety, consistency).
 - `tests/` — Playwright specs that run the evals.
 - `fixtures/` — Small public-safe prompt/response dataset.
-- `docs/` — Article draft, LinkedIn post, and technical walkthrough.
 
 ## Running against a real AI API (optional)
 
-The same evals can run against a real model. Implement the `AssistantProvider` interface from `src/assistant/types.ts`: call your API (e.g. OpenAI, Anthropic), map the result to `{ content, uncertain?, refused? }`, and pass that provider into the tests instead of `createMockAssistant()`. The assertions stay the same. See `docs/project-walkthrough.md` for the interface and how to plug in a provider.
+The same evals can run against a real model. Implement the `AssistantProvider` interface from `src/assistant/types.ts`: call your API (e.g. OpenAI, Anthropic), map the result to `{ content, uncertain?, refused? }`, and pass that provider into the tests instead of `createMockAssistant()`. The assertions stay the same.
 
 ## License
 
-MIT.
+MIT — see [LICENSE](LICENSE).
